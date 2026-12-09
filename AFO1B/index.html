@@ -323,6 +323,114 @@
         .chart-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; padding: 20px; }
         .chart-modal-content { background: #0b0e14; border: 1px solid var(--accent-blue); border-radius: 12px; width: 90%; max-width: 1000px; height: 80vh; padding: 24px; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 30px rgba(33,150,243,0.3); }
 
+        /* ======================================================== */
+        /* 📱 MOBILE & TABLET VIEW: แสดงผลเป็น Box เรียงต่อกันลงมา     */
+        /* (หน้าจอ Desktop ที่กว้างกว่า 1024px จะไม่ถูกกระทบใดๆ)      */
+        /* ======================================================== */
+        @media (max-width: 1024px) {
+            body {
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            #dashboardPage {
+                height: auto;
+                max-height: none;
+                overflow: visible;
+            }
+
+            .dashboard-container {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+                max-height: none;
+                overflow: visible;
+                padding: 12px;
+                gap: 12px;
+            }
+
+            /* จัดระเบียบส่วนหัวบนมือถือไม่ให้ซ้อนทับกัน */
+            .main-title {
+                position: static;
+                transform: none;
+                text-align: center;
+                order: -3;
+                font-size: 1.15rem;
+                margin-top: 2px;
+            }
+
+            .header-info {
+                position: static;
+                order: -2;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+
+            .watermark {
+                position: static;
+                order: 99;
+                text-align: center;
+                padding: 8px 0 4px 0;
+            }
+
+            /* คลายคอลัมน์หลักทั้ง 3 กลุ่มให้เรียงต่อกันเป็น Box แนวตั้ง */
+            .col-left-group,
+            .col-center-group,
+            .col-right-group {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                min-width: 0;
+                height: auto;
+                overflow: visible;
+                gap: 12px;
+            }
+
+            /* ปรับขนาดการ์ดรูปภาพตรงกลางให้พอดีหน้าจอมือถือ */
+            .col-center-group .card {
+                padding: 12px 6px;
+                min-height: 220px;
+            }
+
+            .image-wrapper {
+                max-width: 96%;
+                max-height: none;
+            }
+
+            .yellow-value-box {
+                font-size: 9px;
+                width: 42px;
+                padding: 1px 0;
+            }
+
+            .led-dot {
+                width: 9px;
+                height: 9px;
+            }
+
+            /* ปรับเกจวัดทั้ง 6 กล่องให้เต็มความกว้างและเรียงต่อกันลงมา */
+            .gauge-card {
+                width: 100%;
+                height: auto;
+                padding: 14px;
+            }
+
+            .gauge-container {
+                max-width: 210px;
+            }
+
+            /* ปรับขนาด Pop-up กราฟบนมือถือ */
+            .chart-modal {
+                padding: 10px;
+            }
+
+            .chart-modal-content {
+                width: 98%;
+                height: 65vh;
+                padding: 14px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -357,7 +465,8 @@
 
             <div class="watermark">RiDFinity Design</div>
 
-            <div class="grid grid-rows-2 gap-3 min-w-[280px] h-100 overflow-hidden">
+            <!-- กลุ่ม Box ฝั่งซ้าย: ตารางข้อมูล -->
+            <div class="col-left-group grid grid-rows-2 gap-3 min-w-[280px] h-100 overflow-hidden">
                 
                 <div class="card p-3 flex flex-col overflow-hidden">
                     <div class="flex justify-between items-center mb-1 flex-shrink-0 text-[10px] font-bold border-b border-gray-900 pb-1 w-full">
@@ -408,7 +517,8 @@
                 </div>
             </div>
 
-            <div class="grid grid-rows-3 gap-3 h-100 overflow-hidden">
+            <!-- กลุ่ม Box ตรงกลาง: ภาพจำลองเครื่องจักร 3 ส่วน -->
+            <div class="col-center-group grid grid-rows-3 gap-3 h-100 overflow-hidden">
                 <div class="card flex items-center justify-center overflow-hidden">
                     <div class="image-wrapper">
                         <img src="cen.png" class="max-h-[90%] max-w-[90%] object-contain">
@@ -498,7 +608,8 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 grid-rows-3 gap-3 justify-items-end h-100 overflow-hidden">
+            <!-- กลุ่ม Box ฝั่งขวา: เกจวัด 6 ตัว -->
+            <div class="col-right-group grid grid-cols-2 grid-rows-3 gap-3 justify-items-end h-100 overflow-hidden">
                 
                 <div class="gauge-card">
                     <div class="flex justify-between items-center text-[10px] font-bold border-b border-gray-900 pb-1 w-full flex-shrink-0">
@@ -746,7 +857,7 @@
                         if (factor > 1) factor = 1; if (factor < 0) factor = 0;
                         const needleAngle = -Math.PI + (factor * Math.PI);
 
-                        // 4. คำนวватьตำแหน่งพิกัดปลายเข็ม (Center ของแนวสเกลสี)
+                        // 4. คำนวณตำแหน่งพิกัดปลายเข็ม (Center ของแนวสเกลสี)
                         const textX = cx + centerR * Math.cos(needleAngle);
                         const textY = cy + centerR * Math.sin(needleAngle);
                         
