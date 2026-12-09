@@ -31,7 +31,7 @@
         }
         
         /* หัวข้อใหญ่อยู่ตรงกลางด้านบน */
-        .main-title { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); font-size: 1.1rem; font-weight: bold; color: #ccc; z-index: 5; text-transform: uppercase; }
+        .main-title { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); font-size: 1.1rem; font-weight: bold; color: #ccc; z-index: 5; text-transform: uppercase; white-space: nowrap; }
         
         /* กลุ่มข้อมูลฝั่งซ้ายบน: วันเวลา -> สรุป -> อัปเดต */
         .header-info { 
@@ -120,11 +120,11 @@
         .status-unknown { background-color: #fff !important; color: #000 !important; }
 
         /* Overlay & Modals */
-        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 100; }
-        .modal { background: #222; padding: 30px; border-radius: 12px; width: 350px; text-align: center; border: 1px solid #444; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; }
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 100; padding: 16px; }
+        .modal { background: #222; padding: 30px; border-radius: 12px; width: 100%; max-width: 350px; text-align: center; border: 1px solid #444; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; }
         
         .input-group { position: relative; width: 100%; margin: 15px 0; }
-        input[type="password"], input[type="text"] { width: 100%; padding: 12px 45px 12px 12px; background: #333; border: 1px solid #555; color: white; text-align: center; border-radius: 4px; outline: none; }
+        input[type="password"], input[type="text"] { width: 100%; padding: 12px 45px 12px 12px; background: #333; border: 1px solid #555; color: white; text-align: center; border-radius: 4px; outline: none; font-size: 16px; }
         
         .eye-btn { 
             position: absolute; right: 10px; top: 50%; transform: translateY(-50%); 
@@ -137,6 +137,99 @@
         .btn-close { background: #444; color: #ccc; font-size: 0.8rem; padding: 8px; border: none; width: 100%; border-radius: 4px; cursor: pointer; }
         
         .popup-detail { font-size: 0.95rem; color: #bbb; margin-top: 5px; margin-bottom: 25px; font-weight: normal; word-break: break-word; }
+
+        /* เฉพาะโทรศัพท์: เรียงกล่องเป็น 1 แถวต่อเนื่องลงมาเรื่อยๆ จนครบ */
+        @media (max-width: 640px) {
+            :root {
+                --block-height: 40px;
+                --leader-height: 84px;
+            }
+            html, body {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            .main-title {
+                position: static;
+                transform: none;
+                text-align: center;
+                font-size: 0.98rem;
+                padding: 8px 8px 4px 8px;
+                white-space: normal;
+            }
+            .header-info {
+                position: static;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                padding: 4px 8px;
+            }
+            .watermark {
+                position: static;
+                text-align: center;
+                padding: 2px 8px 6px 8px;
+            }
+            .live-clock {
+                font-size: 0.68rem;
+                padding: 4px 7px;
+            }
+            .summary-container {
+                padding: 3px 8px;
+                gap: 7px;
+            }
+            .summary-item {
+                font-size: 0.72rem;
+            }
+            .dashboard {
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                padding: 6px 8px 20px 8px;
+                gap: 8px;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: none;
+                grid-template-areas:
+                    "g1"
+                    "g2"
+                    "g3"
+                    "g4"
+                    "g5"
+                    "g6"
+                    "g7"
+                    "g8"
+                    "g9"
+                    "g10"
+                    "g11"
+                    "g12"
+                    "g13"
+                    "g14"
+                    "g15";
+            }
+            .group-container {
+                overflow: visible;
+            }
+            .group-content {
+                overflow-y: visible;
+            }
+            .group-header {
+                font-size: 0.8rem;
+            }
+            .group-content.large-group {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+            .group-content.small-group {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .block {
+                font-size: 0.68rem;
+                touch-action: manipulation;
+            }
+            .block.leader {
+                font-size: 0.76rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -344,6 +437,9 @@
             new Sortable(contentDiv, {
                 group: 'shared',
                 animation: 150,
+                delay: 150,
+                delayOnTouchOnly: true,
+                touchStartThreshold: 5,
                 onEnd: async (evt) => {
                     const itemEl = evt.item;
                     const newGroupName = evt.to.dataset.name;
