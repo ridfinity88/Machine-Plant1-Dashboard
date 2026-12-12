@@ -158,10 +158,10 @@
         #dot-k11 { top: 8%;  left: 24%; }
         #dot-k12 { top: 8%;  left: 70%; }
         
-        /* --- สไตล์กล่องข้อความสีเหลืองตัวหนังสือดำสำหรับแสดงค่า Temp/Pressure/Current --- */
+        /* --- สไตล์กล่องข้อความแสดงค่า Temp/Pressure/Current (แยกสีตามรายการ โทนปกติ ไม่ใช้สีแดง) --- */
         .yellow-value-box {
             position: absolute;
-            background-color: #facc15; /* สีเหลือง Tailwind (yellow-400) */
+            background-color: #facc15; /* ค่าเริ่มต้น */
             color: #000000;            /* ตัวหนังสือสีดำ */
             padding: 2px 0px;          /* ปรับ padding แนวนอนเป็น 0 เพื่อกำหนดความกว้างตายตัวได้อย่างแม่นยำ */
             font-size: 11px;
@@ -177,6 +177,15 @@
             text-align: center;
             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
         }
+
+        /* 🛠️ แยกสีแต่ละรายการ (UPPER และ LOWER ใช้สีเดียวกันตามประเภทค่า ไม่ซ้ำกัน และไม่มีโทนสีแดง) */
+        #box-u-temp1, #box-l-temp1       { background-color: #38bdf8; color: #000000; } /* ฟ้าอ่อน (Sky) */
+        #box-u-temp2, #box-l-temp2       { background-color: #34d399; color: #000000; } /* เขียวมิ้นต์ (Emerald) */
+        #box-u-temp3, #box-l-temp3       { background-color: #facc15; color: #000000; } /* เหลือง (Yellow) */
+        #box-u-temp4, #box-l-temp4       { background-color: #c084fc; color: #000000; } /* ม่วงอ่อน (Purple) */
+        #box-u-steam, #box-l-steam       { background-color: #60a5fa; color: #000000; } /* น้ำเงินสว่าง (Blue) */
+        #box-u-lpg, #box-l-lpg           { background-color: #fb923c; color: #000000; } /* ส้มอ่อน (Orange) */
+        #box-u-conveyor, #box-l-conveyor { background-color: #a3e635; color: #000000; } /* เขียวไลม์ (Lime) */
 
         /* 🛠️ ส่วนตั้งค่าพิกัดตำแหน่งเป็น % ของกล่องสีเหลืองแต่ละกล่องภายในการ์ดกลางล่าง (ปรับแก้ที่นี่ได้เลย) */
         /* UPPER DATA กลุ่มที่ 1 (7 กล่อง) */
