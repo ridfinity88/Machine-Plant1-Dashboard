@@ -1212,10 +1212,25 @@
                         },
                         annotation: {
                             annotations: {
+                                criticalLineLow: {
+                                    type: 'line',
+                                    yMin: 800,
+                                    yMax: 800,
+                                    borderColor: '#c62828',
+                                    borderWidth: 2,
+                                    label: {
+                                        display: true,
+                                        content: 'Critical Point',
+                                        position: 'end',
+                                        backgroundColor: 'rgba(198, 40, 40, 0.85)',
+                                        color: '#fff',
+                                        font: { size: 11, weight: 'bold' }
+                                    }
+                                },
                                 triggerLine: {
                                     type: 'line',
-                                    yMin: 1000,
-                                    yMax: 1000,
+                                    yMin: 900,
+                                    yMax: 900,
                                     borderColor: '#fbc02d',
                                     borderWidth: 2,
                                     label: {
@@ -1227,10 +1242,10 @@
                                         font: { size: 11, weight: 'bold' }
                                     }
                                 },
-                                criticalLine: {
+                                criticalLineHigh: {
                                     type: 'line',
-                                    yMin: 1200,
-                                    yMax: 1200,
+                                    yMin: 1000,
+                                    yMax: 1000,
                                     borderColor: '#c62828',
                                     borderWidth: 2,
                                     label: {
